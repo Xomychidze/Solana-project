@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Solana Wallet dApp</title>
+
+  <!-- Solana Web3.js -->
+  <script src="https://unpkg.com/@solana/web3.js@1.98.2/lib/index.iife.min.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">SOL<span>dApp</span></div>
+  <p>Solana Wallet Integration · Devnet <span class="badge">devnet</span></p>
+</header>
+
+<!-- FLOW -->
+<div class="flow">
+  <div class="flow-step" id="f-click">клик</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step" id="f-wallet">wallet</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step" id="f-approve">approve</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step" id="f-rpc">RPC</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step" id="f-tx">tx build</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step" id="f-sign">sign</div>
+  <div class="flow-arrow">→</div>
+  <div class="flow-step" id="f-sig">signature ✓</div>
+</div>
+
+<!-- CONNECT -->
+<div class="card" id="card-connect">
+  <div class="card-label">01 / wallet</div>
+
+  <div class="btn-row">
+    <button class="btn btn-primary" id="btn-connect">
+      ⬡ Connect Wallet
+    </button>
+    <button class="btn btn-secondary" id="btn-disconnect" disabled>
+      Disconnect
+    </button>
+  </div>
+
+  <div class="data-row" id="row-address" style="display:none">
+    <div class="data-key"><span class="dot connected"></span>Wallet Address</div>
+    <div class="data-val highlight" id="val-address">—</div>
+  </div>
+</div>
+
+<!-- TOKEN TYPE -->
+<div class="card" id="card-type">
+  <div class="card-label">token type</div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" id="btn-sol">
+      SOL
+    </button>
+    <button class="btn btn-secondary" id="btn-spl">
+      NURIK COIN
+    </button>
+  </div>
+</div>
+
+<!-- BALANCE -->
+<div class="card" id="card-balance">
+  <div class="card-label">02 / balance</div>
+
+  <div class="balance-big" id="val-balance">
+    —<span>SOL</span>
+  </div>
+
+  <div class="btn-row" style="margin-top:20px">
+    <button class="btn btn-secondary" id="btn-balance" disabled>
+      ↻ Refresh Balance
+    </button>
+    <button class="btn btn-secondary" id="btn-airdrop" disabled>
+      ◎ Airdrop 1 SOL (devnet)
+    </button>
+  </div>
+</div>
+
+<!-- SEND -->
+<div class="card" id="card-send">
+  <div class="card-label">03 / send transaction</div>
+
+  <div class="data-row">
+    <div class="data-key">Recipient address</div>
+
+    <input
+      id="inp-recipient"
+      type="text"
+      class="input-field"
+      value="CiL2HqWU2hRo1cyVECKWSFUJBw3eAggy5cCStz8sWF1L"
+    />
+
+    <input
+      id="count-Sol"
+      type="text"
+      class="input-field"
+      value="0.01"
+    />
+  </div>
+
+  <div class="btn-row" style="margin-top:16px">
+    <button class="btn btn-primary" id="btn-send" disabled>
+      ▶ Send
+    </button>
+  </div>
+
+  <div id="tx-result" style="display:none">
+    <div class="data-row">
+      <div class="data-key">Signature (txid)</div>
+      <div class="data-val highlight" id="val-sig">—</div>
+    </div>
+
+    <div class="data-row">
+      <div class="data-key">Explorer</div>
+      <div class="data-val">
+        <a id="val-explorer" href="#" target="_blank">—</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LOG -->
+<div class="card" style="max-width:580px;width:100%">
+  <div class="card-label">console log</div>
+  <div class="log" id="log"></div>
+</div>
+
+<!-- SCRIPT -->
+<script type="module" src="app.js"></script>
+
+</body>
+</html>

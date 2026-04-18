@@ -1,0 +1,10 @@
+{
+  "name": "Nurik Coin",
+  "symbol": "NUR",
+  "description": "Мой учебный токен на Solana devnet",
+  "image": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Image_created_with_a_mobile_phone.png/1200px-Image_created_with_a_mobile_phone.png",
+  "attributes": [],
+  "properties": {
+    "files": [{ "uri": "...", "type": "image/png" }]
+  }
+}

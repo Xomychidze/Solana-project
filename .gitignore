@@ -1,0 +1,70 @@
+# =========================
+# OS / System
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# Logs
+# =========================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# =========================
+# Environment
+# =========================
+.env
+.env.*
+!.env.example
+
+# =========================
+# Node / Vite
+# =========================
+node_modules/
+dist/
+build/
+coverage/
+.vite/
+.cache/
+*.tsbuildinfo
+
+# =========================
+# IDE
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# Solana / Anchor
+# =========================
+
+# Build
+target/
+.anchor/
+test-ledger/
+
+# Binaries
+target/deploy/*.so
+
+# 🔐 Keypairs (ТОЧЕЧНО, а не *.json)
+*-keypair.json
+**/id.json
+**/devnet*.json
+**/mainnet*.json
+wallet.json
+
+# Solana config
+.solana/
+
+# =========================
+# Misc
+# =========================
+out/
+*.tgz
+*.pid
+*.seed
